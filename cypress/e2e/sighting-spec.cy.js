@@ -108,6 +108,13 @@ describe('A link for another county', () => {
     cy.get('.sighting__meta').should('contain', 'Madawaska Lake')
   })
 
+  it('an alert\'s checklist button opens that checklist even when the county\'s reports lack it', () => {
+    cy.intercept('GET', '**/api/ebird/species-observations*', { body: [] }).as('none')
+    cy.visit('http://localhost:3000/sighting/bkchum/S413828787?region=US-GA-117')
+    cy.wait('@none')
+    cy.get('a.pill-button').contains('eBird checklist').should('have.attr', 'href', 'https://ebird.org/checklist/S413828787')
+  })
+
   it('ignores a malformed county and uses the account\'s own', () => {
     cy.intercept('GET', '**/api/ebird/species-observations*').as('obs')
     cy.visit('http://localhost:3000/sighting/cangoo/S155544243?region=nonsense')

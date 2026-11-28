@@ -169,7 +169,9 @@ const Sighting = () => {
     })
   }
   const img = bird?.birdImg && bird.birdImg !== 'undefined' ? bird.birdImg : '/images/noBirdImg.png'
-  const ebirdHref = current?.subId ? `https://ebird.org/checklist/${current.subId}` : `https://ebird.org/species/${code}`
+  // The link names the checklist (an alert's, or the one chosen here), so it opens even when eBird's feed lacks it.
+  const checklist = /^S\d+$/.test(subId) ? subId : current?.subId
+  const ebirdHref = checklist ? `https://ebird.org/checklist/${checklist}` : `https://ebird.org/species/${code}`
   // Selecting swaps the report in place; the browser's Back still leaves the page, not the selection.
   const select = (o: Observation) => navigate(`/sighting/${code}/${o.subId}${query}`, { replace: true })
   // A place stands for its newest report in the live feed; selecting it pans the map there.
@@ -199,7 +201,7 @@ const Sighting = () => {
           {/* The recording's credit, which its license asks for, above the buttons so the row never moves. */}
           {(sound.state === 'playing' || sound.state === 'paused') && <p className='sighting__credit'><SoundCredit sound={sound.sound} /></p>}
           <div className='sighting__actions'>
-            <a className='pill-button pill-button--primary' href={ebirdHref} target='_blank' rel='noreferrer'>{current?.subId ? t('sighting.viewChecklist') : t('sighting.viewEbird')}</a>
+            <a className='pill-button pill-button--primary' href={ebirdHref} target='_blank' rel='noreferrer'>{checklist ? t('sighting.viewChecklist') : t('sighting.viewEbird')}</a>
             {bird && current && <button type='button' className='pill-button' onClick={() => {
               void shareThing({ kind: 'sighting', speciesCode: bird.speciesCode, locId: current.locId, locName: current.locName, lat: current.lat, lng: current.lng, obsDt: current.obsDt, howMany: current.howMany ?? null, subId: current.subId, regionName }, t('sighting.shareTitle', { name: bird.comName, place: current.locName }))
             }}><ShareIcon className='pill-button__icon' />{t('sighting.share')}</button>}
