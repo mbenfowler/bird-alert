@@ -200,3 +200,22 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* On a bird's page: the hotspot's tested chance for it, with the chance colour as a dot. */
+.nearby__chance {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.nearby__chance i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.nearby__unreported {
+    color: var(--muted);
+}

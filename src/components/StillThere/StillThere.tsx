@@ -26,13 +26,14 @@ const headline = (c: Chase): { text: string; warmth: number } => {
  * "Still there?" for a bird at one place: when it was last seen and what the checklists filed
  * there since say. The one chance shown is the place's where-to-find chance (`placeChance`), the
  * number the track record checks; without it (a shared page) the facts stand alone. With a start
- * point, the drive too.
+ * point, the drive too. On private land there is no chance or drive, just a pointer to public land.
  */
-const StillThere = ({ locId, code, cls, to, from, placeChance }: {
+const StillThere = ({ locId, code, cls, to, from, placeChance, isPrivate = false }: {
   locId: string | null | undefined
   code: string
   cls?: PersistenceClass
   placeChance?: number
+  isPrivate?: boolean
   to: { lat: number; lng: number }
   from?: { lat: number; lng: number } | null
 }) => {
@@ -57,7 +58,8 @@ const StillThere = ({ locId, code, cls, to, from, placeChance }: {
           {c.hoursAgo !== null ? t('still.lastSeenAgo', { when: formatObsDt(c.lastSeen), ago: ago(c.hoursAgo) }) : t('still.lastSeen', { when: formatObsDt(c.lastSeen) })} {since}
         </p>
       )}
-      {placeChance !== undefined && (
+      {isPrivate && <p className='still-there__chance'>{t('still.private')}</p>}
+      {!isPrivate && placeChance !== undefined && (
         <p className='still-there__chance'>
           {drive.data ? t('still.chanceDrive', { odds: odds(placeChance), minutes: drive.data.minutes }) : t('still.chance', { odds: odds(placeChance) })}
         </p>

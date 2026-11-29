@@ -400,7 +400,7 @@ export interface BestHotspot {
 /** Public land near a point: eBird hotspots with their all-time effort, and parks eBird does not list. */
 /** The drive by road: minutes, miles and the road itself as [lat, lng] points for the map. */
 export interface Drive { minutes: number; miles: number; geometry: [number, number][]; legs?: { minutes: number; miles: number }[] }
-export interface NearbyHotspot { locId: string; name: string; lat: number; lng: number; miles: number; checklists: number | null; species: number | null; latest: string | null; lightlyBirded: boolean; drive?: Drive | null }
+export interface NearbyHotspot { locId: string; name: string; lat: number; lng: number; /** The hotspot's county, when eBird says. */ region?: string | null; miles: number; checklists: number | null; species: number | null; latest: string | null; lightlyBirded: boolean; drive?: Drive | null }
 export interface NearbyPark { name: string; lat: number; lng: number; miles: number; type?: string; drive?: Drive | null }
 /** A stop or start found by name: an eBird hotspot anywhere in the state, or a town or address. */
 export interface FoundHotspot { kind: 'hotspot'; locId: string; name: string; county: string | null; lat: number; lng: number; species: number | null; checklists: number | null; latest: string | null }

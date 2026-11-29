@@ -777,7 +777,9 @@
     "parkNote": "{{note}} · no es un hotspot de eBird",
     "notHotspot": "no es un hotspot de eBird",
     "unlisted": "sin registros, nadie cuenta aves aquí",
-    "hint": "Los números coinciden con los pines del mapa; toca un número o un pin para resaltar ese camino. Si tocas el pin de cualquier otro lugar, vuelves a ver todos los pines."
+    "hint": "Los números coinciden con los pines del mapa; toca un número o un pin para resaltar ese camino. Si tocas el pin de cualquier otro lugar, vuelves a ver todos los pines.",
+    "chance": "Tienes un {{n}}% de probabilidad de verla aquí",
+    "unreported": "Sin reportes aquí en los últimos 30 días"
   },
   "notFound": {
     "missing": "Esta página no existe",
@@ -1281,7 +1283,9 @@
     "noteBy": "“{{text}}” — {{observer}}, {{when}}",
     "note": "“{{text}}”, {{when}}",
     "reported30": "Reportada en los últimos 30 días",
-    "working": "Calculando dónde buscar…"
+    "working": "Calculando dónde buscar…",
+    "privateLine": "Terreno privado. La han visto aquí, así que probablemente anda por la zona: búscala desde terrenos públicos cercanos",
+    "privateLineBest": "Terreno privado. La han visto aquí, así que probablemente anda por la zona: búscala desde terrenos públicos cercanos, mejor {{when}}"
   },
   "sound": {
     "none": "No hay grabación disponible de {{name}}",
@@ -1340,7 +1344,8 @@
     "lastSeen": "Vista por última vez {{when}}.",
     "lastSeenAgo": "Vista por última vez {{when}} ({{ago}}).",
     "chance": "Tienes {{odds}} de probabilidad de encontrarla aquí si vas ahora.",
-    "chanceDrive": "Tienes {{odds}} de probabilidad de encontrarla aquí si vas ahora, a {{minutes}} minutos de tu punto de partida."
+    "chanceDrive": "Tienes {{odds}} de probabilidad de encontrarla aquí si vas ahora, a {{minutes}} minutos de tu punto de partida.",
+    "private": "Este es un terreno privado, así que no vayas aquí. Búscala desde terrenos públicos cercanos."
   },
   "unsubscribe": {
     "working": "Cancelando la suscripción...",
