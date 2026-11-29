@@ -788,7 +788,9 @@
     "parkNote": "{{note}} · pas un point chaud eBird",
     "notHotspot": "pas un point chaud eBird",
     "unlisted": "non répertorié, personne n’y compte",
-    "hint": "Les numéros correspondent aux épingles sur la carte ; touche un numéro ou une épingle pour mettre ce chemin en évidence. Toucher l’épingle d’un autre lieu ramène toutes les épingles."
+    "hint": "Les numéros correspondent aux épingles sur la carte ; touche un numéro ou une épingle pour mettre ce chemin en évidence. Toucher l’épingle d’un autre lieu ramène toutes les épingles.",
+    "chance": "Tu as {{n}} % de chances de le voir ici",
+    "unreported": "Aucune mention ici dans les 30 derniers jours"
   },
   "notFound": {
     "missing": "Cette page n’existe pas",
@@ -1298,7 +1300,9 @@
     "noteBy": "« {{text}} » — {{observer}}, {{when}}",
     "note": "« {{text}} », {{when}}",
     "reported30": "Signalé dans les 30 derniers jours",
-    "working": "On cherche où regarder…"
+    "working": "On cherche où regarder…",
+    "privateLine": "Terrain privé. Il a été vu ici, donc il est probablement dans le coin : cherche-le depuis les terres publiques à proximité",
+    "privateLineBest": "Terrain privé. Il a été vu ici, donc il est probablement dans le coin : cherche-le depuis les terres publiques à proximité, idéal {{when}}"
   },
   "sound": {
     "none": "Aucun enregistrement disponible pour {{name}}",
@@ -1357,7 +1361,8 @@
     "lastSeen": "Vu la dernière fois {{when}}.",
     "lastSeenAgo": "Vu la dernière fois {{when}} ({{ago}}).",
     "chance": "Tu as {{odds}} de chances d’en trouver un ici si tu y vas maintenant.",
-    "chanceDrive": "Tu as {{odds}} de chances d’en trouver un ici si tu y vas maintenant, à {{minutes}} minutes de ton départ."
+    "chanceDrive": "Tu as {{odds}} de chances d’en trouver un ici si tu y vas maintenant, à {{minutes}} minutes de ton départ.",
+    "private": "C’est un terrain privé, alors n’y va pas. Cherche-le depuis les terres publiques à proximité."
   },
   "unsubscribe": {
     "working": "Désabonnement…",

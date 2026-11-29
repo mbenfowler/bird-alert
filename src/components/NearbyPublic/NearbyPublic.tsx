@@ -1,7 +1,8 @@
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { CompassIcon } from '../Icons/Icons'
 import { LoadingState } from '../Loading/Loading'
-import type { NearbyPublic as NearbyData, NearbyHotspot, NearbyPark } from '../../types'
+import type { NearbyPublic as NearbyData, NearbyHotspot, NearbyPark, Place } from '../../types'
+import { article, chanceColour } from '../../chance'
 import type { PlanPoint } from '../../routePlan'
 import { shortDistance, unitWord, useDistanceUnit, type DistanceUnit } from '../../distance'
 import './NearbyPublic.css'
@@ -33,6 +34,11 @@ interface NearbyPublicProps {
   onPick?: (id: string) => void
   /** Ends the look-around: the map goes back to all the pins. */
   onClose: () => void
+  /**
+   * On a bird's page: its county and where-to-find places, so each nearby hotspot can carry the
+   * same tested chance the place list shows, or say it has not been reported there lately.
+   */
+  forBird?: { region: string; places: Place[] }
   /** Where a route is being planned: whether a place is on it, putting it on or off, and a look at it on the route while the mouse rests on it. */
   route?: {
     has: (point: PlanPoint) => boolean
@@ -47,7 +53,25 @@ interface NearbyPublicProps {
  * been birded (little effort is a sneaky pick), parks eBird does not list, and the drive to each.
  * The page owns the open state so it can focus the map on the same places.
  */
-const NearbyPublic = ({ placeName, open, onOpen, data, isPending, isError, activeId = null, onPick, onClose, route }: NearbyPublicProps) => {
+/**
+ * A nearby hotspot's word on the bird: the where-to-find chance when it was reported there, "not
+ * reported here lately" when the hotspot is in the county the page counts, and nothing when it is
+ * over the county line (no count, so no claim).
+ */
+const birdLine = (h: NearbyHotspot, forBird: NearbyPublicProps['forBird']) => {
+  if (!forBird) return null
+  const tested = forBird.places.find(p => p.locId === h.locId && p.isHotspot !== false && p.chance !== undefined)
+  if (tested) return (
+    <span className='nearby__chance'>
+      <i aria-hidden='true' style={{ background: chanceColour(tested.chance!) }} />
+      {t('nearby.chance', { article: article(tested.chance!), n: tested.chance })}
+    </span>
+  )
+  if (h.region && h.region === forBird.region) return <span className='nearby__unreported'>{t('nearby.unreported')}</span>
+  return null
+}
+
+const NearbyPublic = ({ placeName, open, onOpen, data, isPending, isError, activeId = null, onPick, onClose, route, forBird }: NearbyPublicProps) => {
   const unit = useDistanceUnit()
   if (!open) {
     return (
@@ -96,6 +120,7 @@ const NearbyPublic = ({ placeName, open, onOpen, data, isPending, isError, activ
                 <a href={mapsHref(h.lat, h.lng, h.name)} target='_blank' rel='noreferrer'>
                   <strong>{h.name.replace(/^Lake Lanier--/, '')}</strong>
                   <span className='nearby__reach'>{reach(h, unit)}</span>
+                  {birdLine(h, forBird)}
                   <span>{h.species ? t('nearby.effortSpecies', { count: h.checklists ?? 0, species: h.species }) : t('nearby.effort', { count: h.checklists ?? 0 })} · {lastBirded(h.latest)}</span>
                   {h.lightlyBirded && <em>{t('nearby.sneaky')}</em>}
                 </a>

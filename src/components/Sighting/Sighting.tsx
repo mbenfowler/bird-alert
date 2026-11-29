@@ -49,10 +49,15 @@ const timeOf = (day: string, time: string) => {
 }
 
 
-/** The sentence under a place: the chance and when to go (the place's own hours, else the species'). */
+/**
+ * The sentence under a place: the chance and when to go (the place's own hours, else the species').
+ * Someone's private land is not a place to go, so it gets no "your chance", only that the bird is
+ * about and to look from public land; the band still says how reliably.
+ */
 const chanceLine = (place: Place, speciesTime: string | null) => {
   if (place.chance === undefined) return null
   const when = place.bestTime?.label ?? speciesTime
+  if (place.isHotspot === false) return when ? t('sighting.privateLineBest', { when }) : t('sighting.privateLine')
   return when ? t('sighting.chanceBest', { article: article(place.chance), n: place.chance, when }) : t('sighting.chance', { article: article(place.chance), n: place.chance })
 }
 
@@ -178,6 +183,8 @@ const Sighting = () => {
   const reportAt = (place: Place) => all.find(o => o.subId === place.lastSeen.subId) ?? all.find(o => o.locId === place.locId) ?? all.find(o => o.locName === place.locName)
   const places = where.data?.places ?? []
   const currentPlace = current ? (places.find(p => p.lastSeen.subId === current.subId) ?? places.find(p => p.locId === current.locId)) : undefined
+  // The report is on someone's private land (and not folded into a public hotspot): no "go now" there.
+  const onPrivateLand = currentPlace ? currentPlace.isHotspot === false : Boolean(current?.locationPrivate)
 
   return (
     <section className='sighting'>
@@ -263,8 +270,8 @@ const Sighting = () => {
 
         <div className={`sighting__list-col ${more ? 'has-more' : ''}`}>
           <div className='sighting__scroll' ref={listRef}>
-            {chaseable && current?.locId && <StillThere key={`${current.locId}-${code}`} locId={current.locId} code={code} cls={where.data?.class} to={current} from={start}
-              placeChance={currentPlace?.chance} />}
+            {chaseable && current?.locId && <StillThere key={`${current.locId}-${code}`} locId={current.locId} code={code} cls={where.data?.class} to={current} from={onPrivateLand ? null : start}
+              placeChance={onPrivateLand ? undefined : currentPlace?.chance} isPrivate={onPrivateLand} />}
             {where.data && places.length > 0 ? (
               <>
                 <h2 className='fredericka sighting__subhead'>
@@ -297,7 +304,7 @@ const Sighting = () => {
                           {note && <span className='place__note'>{note.observer ? t('sighting.noteBy', { text: note.text, observer: note.observer, when: formatObsDt(note.time ? `${note.day} ${note.time}` : note.day) }) : t('sighting.note', { text: note.text, when: formatObsDt(note.time ? `${note.day} ${note.time}` : note.day) })}</span>}
                         </button>
                         {place.isHotspot === false && place.lat !== null && (
-                          <NearbyPublic placeName={place.locName ?? place.locId} open={openNearby === place.locId}
+                          <NearbyPublic placeName={place.locName ?? place.locId} open={openNearby === place.locId} forBird={{ region, places }}
                             onOpen={() => { setOpenNearby(place.locId); setActiveNearby(null); const r = reportAt(place); if (r) select(r) }}
                             data={openNearby === place.locId ? nearby.data : undefined} isPending={openNearby === place.locId && nearby.isPending} isError={openNearby === place.locId && nearby.isError}
                       activeId={activeNearby} onPick={(id) => setActiveNearby(current => current === id ? null : id)} onClose={closeNearby} />

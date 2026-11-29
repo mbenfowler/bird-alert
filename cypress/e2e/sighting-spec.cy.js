@@ -29,7 +29,8 @@ describe('Sighting page and region map', () => {
     cy.get('.sighting__odds').click()
     cy.get('.accuracy').should('not.have.attr', 'open')
     cy.get('.sighting__places li').first().should('have.class', 'is-current').and('contain', 'High').and('contain', 'private').and('contain', 'behind the barn')
-    cy.get('.sighting__places li').first().find('.place__chance').should('have.text', 'You have an 86% chance to see it here, best 7 am to 9 am')
+    // Someone's yard gets no "your chance", only that the bird is about and to look from public land.
+    cy.get('.sighting__places li').first().find('.place__chance').should('have.text', "Private land. It's been seen here, so it's likely in the area: look from public land nearby, best 7 am to 9 am")
     cy.get('.sighting__places li').first().find('.place__evidence').should('have.text', '5 days in 30 · last yesterday 1:49 PM · on 4 of 6 checklists')
     cy.get('.sighting__places li').eq(1).should('contain', 'Fair').and('contain', '+1 nearby')
     cy.get('.sighting__places li').eq(1).find('.place__chance').should('have.text', 'You have a 31% chance to see it here, best 8 am to 10 am')
@@ -74,6 +75,11 @@ describe('Sighting page and region map', () => {
   })
 
   it('a private place shows public land inside its card, laid out as designed', () => {
+    // One nearby hotspot is a where-to-find place (31%), one is in the county with no reports, the park is unlisted.
+    cy.fixture('nearby').then((nearby) => {
+      const hotspots = nearby.hotspots.map((h, i) => i === 0 ? { ...h, region: 'US-GA-139' } : { ...h, locId: 'L999', region: 'US-GA-139' })
+      cy.intercept('GET', '**/api/ebird/nearby*', { body: { ...nearby, hotspots } }).as('nearbyForBird')
+    })
     cy.visit('http://localhost:3000/sighting/cangoo/S155544243')
     cy.get('.sighting__places li').first().should('contain', 'private').within(() => {
       cy.get('.nearby__ask').should('be.visible').then(($b) => expect($b[0].getBoundingClientRect().height).to.be.lessThan(60))
@@ -82,6 +88,9 @@ describe('Sighting page and region map', () => {
       cy.get('.nearby__close').then(($b) => expect($b[0].getBoundingClientRect().height).to.be.lessThan(50))
       cy.get('.nearby__list li').should('have.length', 3)
       cy.get('.nearby__list li').first().should('have.css', 'border-top-width', '0px')
+      cy.get('.nearby__list li').eq(0).find('.nearby__unreported').should('have.text', 'Not reported here in the last 30 days')
+      cy.get('.nearby__list li').eq(1).find('.nearby__chance').should('have.text', 'You have a 31% chance to see it here')
+      cy.get('.nearby__list li').eq(2).find('.nearby__chance, .nearby__unreported').should('not.exist')
     })
     cy.get('.leaflet-popup').should('not.exist')
     cy.get('.sightings-map.is-focused').should('exist')

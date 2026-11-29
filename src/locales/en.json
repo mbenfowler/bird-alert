@@ -720,7 +720,9 @@
     "parkNote": "{{note}} · not an eBird hotspot",
     "notHotspot": "not an eBird hotspot",
     "unlisted": "unlisted, nobody is counting here",
-    "hint": "The numbers match the pins on the map; tap a number or a pin to light up that road. Tapping any other place's pin goes back to all the pins."
+    "hint": "The numbers match the pins on the map; tap a number or a pin to light up that road. Tapping any other place's pin goes back to all the pins.",
+    "chance": "You have {{article}} {{n}}% chance to see it here",
+    "unreported": "Not reported here in the last 30 days"
   },
   "notFound": {
     "missing": "This page doesn't exist",
@@ -1178,7 +1180,9 @@
     "noteBy": "“{{text}}” — {{observer}}, {{when}}",
     "note": "“{{text}}”, {{when}}",
     "reported30": "Reported in the last 30 days",
-    "working": "Working out where to look…"
+    "working": "Working out where to look…",
+    "privateLine": "Private land. It's been seen here, so it's likely in the area: look from public land nearby",
+    "privateLineBest": "Private land. It's been seen here, so it's likely in the area: look from public land nearby, best {{when}}"
   },
   "sound": {
     "none": "No recording of {{name}} available",
@@ -1231,7 +1235,8 @@
     "lastSeen": "Last seen {{when}}.",
     "lastSeenAgo": "Last seen {{when}} ({{ago}}).",
     "chance": "You have {{odds}} chance to find one here if you go now.",
-    "chanceDrive": "You have {{odds}} chance to find one here if you go now, {{minutes}} minutes from your start."
+    "chanceDrive": "You have {{odds}} chance to find one here if you go now, {{minutes}} minutes from your start.",
+    "private": "This is private land, so don't go here. Look from public land nearby."
   },
   "unsubscribe": {
     "working": "Unsubscribing...",
