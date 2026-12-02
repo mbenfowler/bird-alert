@@ -240,7 +240,8 @@ const App = () => {
     }
     const onMessage = (event: MessageEvent) => {
       const data = event.data as { type?: unknown; url?: unknown } | null
-      if (data && data.type === 'open') { void takePendingOpen(); go(samePath(data.url), 'message') }
+      // Answered, so the worker doesn't reload the page under an alert that is still sounding.
+      if (data && data.type === 'open') { void takePendingOpen(); go(samePath(data.url), 'message'); event.ports[0]?.postMessage('routed') }
       // The worker tells every open page the moment a push arrives, even one in a background tab
       // (which never asks the server), so a desktop left open behind other windows still sounds.
       if (data && data.type === 'push' && typeof (data as { title?: unknown }).title === 'string') {
