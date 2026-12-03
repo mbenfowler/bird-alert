@@ -1,5 +1,5 @@
 /* Bird Alert service worker: shows push notifications, routes taps to the map app or the site, and keeps the app itself for offline use. */
-const SW_VERSION = '2026-11-09.4'
+const SW_VERSION = '2026-12-01.1'
 
 // What this worker does with each notification is reported to the server (same-origin, with the
 // session cookie), so a tap that goes nowhere on a phone can be read back. Best effort, never awaited alone.
@@ -251,7 +251,15 @@ const openUrl = (url) => self.clients.matchAll({ type: 'window', includeUncontro
     return report
   }
   const client = (await existing.focus().then((w) => { step('focus', w ? 'ok' : 'null'); return w }, (e) => { step('focus', `fail ${e && e.message}`); return null })) || existing
-  try { client.postMessage({ type: 'open', url }); step('postMessage', 'ok') } catch (e) { step('postMessage', `fail ${e && e.message}`) }
+  // A page that routes itself says so, and is left as it is: a reload would cut off the alert's
+  // sound and lights still playing on it. A page that doesn't answer in a second is navigated.
+  const routed = await new Promise((resolve) => {
+    const channel = new MessageChannel()
+    const timer = setTimeout(() => resolve(false), 1000)
+    channel.port1.onmessage = () => { clearTimeout(timer); resolve(true) }
+    try { client.postMessage({ type: 'open', url }, [channel.port2]); step('postMessage', 'ok') } catch (e) { step('postMessage', `fail ${e && e.message}`); clearTimeout(timer); resolve(false) }
+  })
+  if (routed) { step('routed', 'ok'); return report }
   if ('navigate' in client) {
     const navigated = await client.navigate(url).then(() => true, (e) => { step('navigate', `fail ${e && e.message}`); return false })
     if (navigated) { step('navigate', 'ok'); return report }
